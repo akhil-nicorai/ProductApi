@@ -1,0 +1,20 @@
+# Ignore build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.vspscc
+*.vssscc
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQLite DB file
+# products.db
+
+# Secrets (optional)
+*.env
+appsettings.*.json
