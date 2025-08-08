@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using ProductApi.Data;
 using System.Text;
+using ProductApi.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +16,10 @@ builder.Services.AddSwaggerGen();
 // ➕ Add SQLite DB
 builder.Services.AddDbContext<ProductDbContext>(options =>
     options.UseSqlite("Data Source=products.db"));
+
+
+// 🔌 Register ML Prediction Service
+builder.Services.AddSingleton<ProductMLService>();
 
 // 🔐 Add JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("Jwt");
